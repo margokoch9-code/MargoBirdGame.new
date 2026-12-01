@@ -1,4 +1,4 @@
-package test.com;
+package MargoGame;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -10,7 +10,8 @@ public class Bird {
 
     int speed;
     int jumpHeight;
-    final int maxHeightOfJump = 50;
+    final int maxHeightOfJump = 70;
+    final int fallSpeed = 3;
     boolean jump;
 
     int frameCounter;
@@ -45,11 +46,11 @@ public class Bird {
         if (jump) {
             y += speed;
         } else {
-            y -= speed;
+            y -= fallSpeed;
         }
 
         if (y < -height)
-             y = -height;
+            y = -height;
 
     }
 

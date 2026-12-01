@@ -1,4 +1,4 @@
-package test.com;
+package MargoGame;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -11,21 +11,20 @@ public class Tube {
     Texture tubeTexture, flippedTubeTexture;
     int x, y, gapHeight;
     boolean isPointReceived = false;
+
     public Tube(int x, int y) {
         this.x = x;
         this.y = y;
         tubeTexture = new Texture("tube.png");
         flippedTubeTexture = new Texture("tube_flipped.png");
-        Random r = new Random();
-        gapHeight = r.nextInt(250, 350);
+        gapHeight = 300;
     }
 
-    public boolean isHit(Bird bird){
-        int gapY = this.y + HEIGHT + gapHeight / 2;
+    public boolean isHit(Bird bird) {
         if ((bird.x + bird.width >= this.x && bird.x <= this.x + WIDTH &&
             bird.y <= this.y + HEIGHT) ||
-           (bird.x + bird.width >= this.x && bird.x <= this.x + WIDTH &&
-            bird.y + bird.height > this.y + HEIGHT + gapHeight))
+            (bird.x + bird.width >= this.x && bird.x <= this.x + WIDTH &&
+                bird.y + bird.height > this.y + HEIGHT + gapHeight))
             return true;
         return false;
     }
@@ -36,17 +35,18 @@ public class Tube {
         batch.draw(flippedTubeTexture, x, y2, WIDTH, HEIGHT);
     }
 
-    void move(){
+    void move() {
         x -= 5;
         if (x < -WIDTH) {
             x = 2400;
             isPointReceived = false;
+            Random r = new Random();
+            y = -490 + r.nextInt(0, 250);
         }
-
     }
 
     public boolean needAddPoint(Bird bird) {
-        if (!isPointReceived && x + WIDTH <= bird.x){
+        if (!isPointReceived && x + WIDTH <= bird.x) {
             isPointReceived = true;
             return true;
         }
@@ -54,6 +54,7 @@ public class Tube {
     }
 
     void dispose() {
-            tubeTexture.dispose();
+        tubeTexture.dispose();
+        flippedTubeTexture.dispose();
     }
 }

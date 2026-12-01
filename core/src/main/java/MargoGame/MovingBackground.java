@@ -1,4 +1,4 @@
-package test.com;
+package MargoGame;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
@@ -8,9 +8,9 @@ import java.util.Random;
 public class MovingBackground {
     Texture texture;
     int x;
-    public MovingBackground() {
+    public MovingBackground(String fileName) {
         this.x = 0;
-        texture = new Texture("game_bg.png");
+        texture = new Texture(fileName);
     }
 
     void draw(Batch batch) {
@@ -30,6 +30,6 @@ public class MovingBackground {
 
 
     void dispose() {
-            texture.dispose();
+        texture.dispose();
     }
 }

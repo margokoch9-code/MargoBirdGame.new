@@ -1,4 +1,4 @@
-package test.com;
+package MargoGame;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.OrthographicCamera;

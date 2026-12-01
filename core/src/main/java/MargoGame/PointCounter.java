@@ -1,8 +1,9 @@
-package test.com;
+package MargoGame;
 
-import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.utils.Align;
 
 public class PointCounter {
 
@@ -13,13 +14,12 @@ public class PointCounter {
         this.x = x;
         this.y = y;
 
-        font = new BitmapFont();
-        font.getData().setScale(5f);
-        font.setColor(Color.WHITE);
+        font = new BitmapFont(Gdx.files.internal("font.fnt"));
+        font.getData().setScale(4);
     }
 
     void draw(Batch batch, int countOfPoints) {
-        font.draw(batch, "Count: " + countOfPoints, x, y);
+        font.draw(batch, "" + countOfPoints, x, y, MyGdxGame.SCR_WIDTH, Align.center, false);
     }
 
     void dispose() {
